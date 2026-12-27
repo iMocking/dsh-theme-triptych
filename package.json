@@ -1,6 +1,6 @@
 {
   "name": "dsh-theme-triptych",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "DeepSeek Harness appearance theme pack — NEXUS / COMIKET / IRONCORE plus a custom color palette, with persisted settings and a switcher row in Settings.",
   "type": "module",
   "main": "lib/index.js",
@@ -44,10 +44,10 @@
     }
   },
   "engines": {
-    "dsh": "^0.3.0-rc.5"
+    "dsh": "^0.3.0-rc.5 || ^0.4.0-rc.1"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "~3.20.1"
+    "@deepseek-ai/schemastery": "~3.21.0"
   },
   "files": [
     "lib",

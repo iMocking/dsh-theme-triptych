@@ -31,7 +31,7 @@ assert.match(pkg.engines?.dsh ?? '', /\d/, 'engines.dsh declares the supported r
 assert.equal(pkg.exports['./icon'], './icon.svg')
 assert.equal(pkg.exports['./locale/*.json'], './locale/*.json')
 assert.equal(pkg.exports['./cordis.patch.yml'], './cordis.patch.yml')
-assert.equal(pkg.dependencies?.['@deepseek-ai/schemastery'], '~3.20.1')
+assert.equal(pkg.dependencies?.['@deepseek-ai/schemastery'], '~3.21.0')
 assert.ok(pkg.files.includes('cordis.patch.yml'), 'files ships the bundle patch')
 assert.ok(pkg.files.includes('icon.svg'), 'files ships the icon')
 assert.ok(pkg.files.includes('locale/*.json'), 'files ships the locale metadata')

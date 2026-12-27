@@ -30,7 +30,7 @@ DeepSeek Harness（DSH）外观主题插件包 —— 把 [keyshub.top](https://
   - `dsh.bundle.patch: "./cordis.patch.yml"` —— 组合包层，向 profile 插入一行 `dsh-theme-triptych`；
   - `dsh.client: { platform: "web" }` 与 `exports["./client"]` —— 浏览器半部；
   - `exports["./locale/*.json"]`、`exports["./icon"]` —— 插件管理页读取的显示元数据；
-  - `engines.dsh: "^0.3.0-rc.5"` —— 声明支持带组合包插件管理页的 DSH 版本。
+  - `engines.dsh: "^0.3.0-rc.5 || ^0.4.0-rc.1"` —— 声明支持带组合包插件管理页的 DSH 0.3.0-rc.5 与 0.4.0-rc.1。
 - **Node 半部**（`lib/index.js`）：用 `webServer` 注册三条精确路由（`/dsh-theme-triptych/*.jpg`），从包内 `assets/` 提供壁纸；导出 Host `Config`，其中 `preference` 与 `customPalette` 是 `.volatile()` 字段，供 DSH 的配置表单与浏览器同步。
 - **浏览器半部**（`lib/client.js`）：`__ModuleLoader__.load` 工厂包，注入壁纸与编辑器样式，读取同步后的 volatile Config（`apply(ctx, config)`），用 `theme.overrideTokens('dsh-theme-triptych', …)` 叠加所选主题/自定义配色的 token，通过 `ctx.configForms.get('dsh-theme-triptych')` 写回设置，并只挂载一个 **设置 → 通用设置 → 常规** 行。
 - 安装（`dsh plugin add` 或插件管理页）会把这个包加入 profile 的 `dsh.profile.bundles`，由 DSH 自动组合，**无需重新构建 DSH Web 产物**。
@@ -38,12 +38,12 @@ DeepSeek Harness（DSH）外观主题插件包 —— 把 [keyshub.top](https://
 
 ## 安装
 
-要求：DSH `^0.3.0-rc.5`（当前 DSH 0.3.0-rc.5 的组合包插件管理页）以及可用的 DSH profile。
+要求：DSH `^0.3.0-rc.5 || ^0.4.0-rc.1`（带组合包插件管理页的 DSH 0.3.0-rc.5 或 0.4.0-rc.1）以及可用的 DSH profile。
 
 ### 方式 A：插件页（图形界面，推荐）
 
 1. 左侧栏点 **插件** → **添加插件**；
-2. 输入包名 `dsh-theme-triptych`（npm 上已发布 0.3.0 时），或输入本仓库的**绝对路径**（例如 `D:\code\github\dsh-solo-plugins\dsh-theme-triptych`）从源码目录安装；
+2. 输入包名 `dsh-theme-triptych`（npm 上的当前版本 `0.4.0`），或输入本仓库的**绝对路径**（例如 `D:\code\github\dsh-solo-plugins\dsh-theme-triptych`）从源码目录安装；
 3. 确认安装。完成后在 **已安装插件** 中出现 **“主题三联画 / Theme Triptych”**，可展开详情、切换开关或卸载。
 
 > 也可以直接输入本仓库的绝对路径，从本地 checkout 安装（DSH 会链接到这份源码）。
@@ -87,6 +87,8 @@ powershell -ExecutionPolicy Bypass -File install/install.ps1 -Profile web -Sourc
 0.2.0 起，安装由 **插件管理** 自己维护：组合包层在包内 `cordis.patch.yml`，`dsh.profile.bundles` 的增删由 `dsh plugin add/remove` 或插件页负责，不要再往个人 `cordis.patch.yml` 里手写 `insert`。
 
 0.2.x 用户可直接升级到 0.3.0（重新安装或插件页更新）；新增的两个配置字段都有默认值，原有选中的内置外观不受影响。
+
+0.3.0 用户升级到 0.4.0：同时支持 DSH `0.4.0-rc.1`，使用 DSH 0.4 的 `@deepseek-ai/schemastery ~3.21.0`；`preference` 与 `customPalette` 的配置结构不变，已保存的主题与配色会保留。
 
 ## 使用
 
@@ -149,7 +151,7 @@ DSH 插件没有独立的“提交审核”市场 —— 官方分发渠道就�
    - 本地：`npm ci`、`node scripts/build.mjs` 后 `npm publish --access public`（需 npm 账号）。
    - 自动：打 tag 触发 `.github/workflows/release.yml`（需在仓库 Secrets 配置 `NPM_TOKEN`）：
    ```bash
-   git tag v0.3.0 && git push origin v0.3.0
+   git tag v0.4.0 && git push origin v0.4.0
    ```
 2. **优化 npm 可搜索性**：`description` 含 “DeepSeek Harness”，`keywords` 含 `deepseek-harness` / `dsh` / `dsh-plugin`（本包已配置）；补全 `repository` / `homepage` 字段让 npm 页面展示 GitHub 链接。
 3. **让社区插件市场收录**（非官方，但覆盖面最广）：多数社区市场实时同步 GitHub **`dsh-plugin` topic** 下的仓库，或索引 npm 上 `dsh-plugin-*` 名称的包。在 GitHub 仓库页 **About → Topics** 添加 `dsh-plugin`（以及 `deepseek-harness`、`dsh`、`theme`）即可被这些市场自动收录。
@@ -169,11 +171,11 @@ It is a dual-face **DSH bundle** (`dsh.bundle.patch` → `cordis.patch.yml`) wit
 
 After installation the bundle appears under **Plugins → Installed plugins → Theme Triptych** (主题三联画), with localized title/description from `locale/*.json`, the `icon.svg` icon and this README as its detail page. It can be switched off or uninstalled there without editing config files.
 
-**Compatibility:** `engines.dsh: "^0.3.0-rc.5"` (the bundle-aware Plugins page released in DSH 0.3.0-rc.5).
+**Compatibility:** `engines.dsh: "^0.3.0-rc.5 || ^0.4.0-rc.1"` (DSH 0.3.0-rc.5 and DSH 0.4.0-rc.1, including their `@deepseek-ai/schemastery` 3.20/3.21 lines).
 
 **Custom palette:** click **自定义配色** in the theme row; the inline editor offers primary, secondary, background, surface and text color pickers with a live preview. **应用配色** saves and applies the palette; **恢复默认配色** only fills the defaults into the draft. Custom is a solid-color theme (no wallpaper).
 
-**Install:** in the sidebar open **Plugins → Add plugin** and enter `dsh-theme-triptych` (once 0.3.0 is published) or the absolute path of this checkout; or run `dsh plugin --profile <profile> add <source>`, where `<source>` is the npm name or this checkout directory. `install/install.sh` and `install/install.ps1` wrap that CLI command.
+**Install:** in the sidebar open **Plugins → Add plugin** and enter `dsh-theme-triptych` (current npm version `0.4.0`) or the absolute path of this checkout; or run `dsh plugin --profile <profile> add <source>`, where `<source>` is the npm name or this checkout directory. `install/install.sh` and `install/install.ps1` wrap that CLI command.
 
 **Upgrading from 0.1.x:** 0.1.0 was not a bundle — it was installed with a manual `pnpm add` plus a hand-written `- insert: dsh-theme-triptych` block in `cordis.patch.yml`. Delete that block, remove the old dependency (`dsh plugin --profile <profile> remove dsh-theme-triptych`), then install 0.2.0 through the Plugins page or the CLI. From 0.2.0 on, only the plugin manager maintains the bundle selection; do not hand-edit `cordis.patch.yml`.
 
