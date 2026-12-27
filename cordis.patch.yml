@@ -1,0 +1,6 @@
+# dsh-theme-triptych bundle layer: insert the package-root plugin row.
+# The browser half is attached to this row through package.json's dsh.client
+# declaration, so the bundle has one row and no profile-level insert is needed.
+- insert:
+    - id: dsh-theme-triptych
+      name: dsh-theme-triptych

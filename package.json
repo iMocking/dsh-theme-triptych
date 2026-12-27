@@ -1,9 +1,10 @@
 {
   "name": "dsh-theme-triptych",
-  "version": "0.1.0",
-  "description": "DeepSeek Harness appearance theme pack — NEXUS / COMIKET / IRONCORE, three themed editions (palettes from keyshub.top / isolo-news) with wallpapers, a settings row and a sidebar quick switcher",
+  "version": "0.3.0",
+  "description": "DeepSeek Harness appearance theme pack — NEXUS / COMIKET / IRONCORE plus a custom color palette, with persisted settings and a switcher row in Settings.",
   "type": "module",
   "main": "lib/index.js",
+  "icon": "./icon.svg",
   "publishConfig": {
     "access": "public"
   },
@@ -22,20 +23,39 @@
     "./client": {
       "default": "./lib/client.js"
     },
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json"
   },
   "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "inject": [
-        "@deepseek-ai/dsh-client-runtime",
-        "@deepseek-ai/dsh-client-ui-theme"
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-settings-general",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-slots"
       ],
       "platform": "web"
     }
   },
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.20.1"
+  },
   "files": [
     "lib",
     "assets",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "install",
     "README.md",
     "LICENSE"
   ],
@@ -50,6 +70,8 @@
     "dsh-plugin",
     "plugin",
     "theme",
+    "custom-theme",
+    "color-palette",
     "wallpaper",
     "appearance",
     "triptych",

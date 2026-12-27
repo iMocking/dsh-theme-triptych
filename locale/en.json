@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Theme Triptych",
+    "description": "Switch between three wallpaper-backed themes — NEXUS, COMIKET and IRONCORE — in Settings → General → Preferences → “外观主题 / Theme”, open “自定义配色” to choose primary, secondary, background, surface and text colors, or pick “默认 System” for the built-in appearance. The chosen theme and custom palette are saved and survive reloads and restarts. Switches apply instantly; wallpapers are served locally and need no network. Toggle or uninstall the plugin in Plugins → Installed plugins."
+  }
+}

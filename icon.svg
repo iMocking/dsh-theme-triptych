@@ -1,0 +1,20 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tt-nexus" x1="8.3" y1="11" x2="8.3" y2="29.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5FD5F3" />
+      <stop offset="1" stop-color="#4B7BE5" />
+    </linearGradient>
+    <linearGradient id="tt-comiket" x1="18" y1="5.5" x2="18" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB66B" />
+      <stop offset="1" stop-color="#F2694A" />
+    </linearGradient>
+    <linearGradient id="tt-ironcore" x1="27.7" y1="11" x2="27.7" y2="29.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F1C25E" />
+      <stop offset="1" stop-color="#51B4A8" />
+    </linearGradient>
+  </defs>
+  <rect x="4.5" y="11" width="7.6" height="18.5" rx="2.6" fill="url(#tt-nexus)" />
+  <rect x="14.2" y="5.5" width="7.6" height="24.5" rx="2.6" fill="url(#tt-comiket)" />
+  <rect x="23.9" y="11" width="7.6" height="18.5" rx="2.6" fill="url(#tt-ironcore)" />
+  <circle cx="18" cy="11.3" r="1.8" fill="#FFF7EC" fill-opacity="0.9" />
+</svg>
